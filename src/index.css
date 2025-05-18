@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+body {
+  background-image: url("./assets/images/OIP.jfif");
+  background-repeat: no-repeat;
+  background-size: cover;
+}

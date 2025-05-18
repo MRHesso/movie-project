@@ -1,0 +1,347 @@
+{
+  "anime": [
+    {
+      "id": 1,
+      "name": "Attack on Titan",
+      "type": "Action",
+      "description": "In a world where humanity is on the brink of extinction due to giant humanoid creatures known as Titans, a young soldier named Eren Yeager swears to defeat them and uncover the mysteries behind their existence.",
+      "image": "https://th.bing.com/th/id/OIP.1fn8ZqhhX8Ir_ZkXvvJHiAHaEK?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 2,
+      "name": "One Punch Man",
+      "type": "Action",
+      "description": "Saitama, a superhero who can defeat anyone with a single punch, struggles with finding a worthy opponent while dealing with his own existential boredom and search for meaning in his life.",
+      "image": "https://th.bing.com/th/id/OIP.H7hnGayzoyu8iureWo5ZeQHaLH?w=1400&h=2100&rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 3,
+      "name": "My Hero Academia",
+      "type": "Action",
+      "description": "In a world where most of the population has superpowers, a young boy named Izuku Midoriya strives to become a hero despite being born without any powers.",
+      "image": "https://th.bing.com/th/id/OIP.gpOp8Up_GQxRykPpWL3QQQAAAA?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 4,
+      "name": "Naruto",
+      "type": "Action",
+      "description": "Naruto Uzumaki, a young ninja with dreams of becoming the Hokage, must face many challenges and enemies as he matures and builds lasting bonds with his friends.",
+      "image": "https://th.bing.com/th/id/OIP.hvTbIagOIyaXFtBqPdHEBgHaE4?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 5,
+      "name": "Dragon Ball Z",
+      "type": "Action",
+      "description": "Goku, a powerful martial artist, defends Earth from powerful enemies while searching for the seven Dragon Balls that grant wishes.",
+      "image": "https://th.bing.com/th/id/OIP.yFdUOLMeHUa62t9dfpkCPQHaLH?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 6,
+      "name": "Fullmetal Alchemist: Brotherhood",
+      "type": "Action",
+      "description": "Two brothers, Edward and Alphonse Elric, use alchemy to search for the Philosopher's Stone to restore their bodies after a failed alchemical experiment.",
+      "image": "https://th.bing.com/th/id/R.db9c0482870f082b8cb81eda4d70d252?rik=r5kkVMa5WXW9Vg&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 7,
+      "name": "Fairy Tail",
+      "type": "Action",
+      "description": "Lucy, a young celestial wizard, joins the Fairy Tail guild and forms a team with powerful wizards as they take on missions and face off against dangerous enemies.",
+      "image": "https://th.bing.com/th/id/OIP.2TMqHKv77Pb3WcirAZ3lVgHaEo?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 8,
+      "name": "Sword Art Online",
+      "type": "Action",
+      "description": "In the year 2022, thousands of players are trapped in a virtual reality MMORPG, and the protagonist Kirito must fight to escape the game while navigating dangerous situations.",
+      "image": "https://th.bing.com/th/id/R.3c3307af89aba582970d2bee29912077?rik=Tk%2bCv9APPJyDUg&riu=http%3a%2f%2f2.bp.blogspot.com%2f-xpgyzhGAEI8%2fUNcJYdVOFNI%2fAAAAAAAACHM%2fhqf7OB_k_BE%2fs1600%2fsword_art_online_1_by_junshibuya-d58f436.jpg&ehk=HVy5I0UBOJuW2JBAgfmTLzVsKj%2bKJJwoBOnDIBrKtPo%3d&risl=&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 9,
+      "name": "One Piece",
+      "type": "Action",
+      "description": "Monkey D. Luffy and his pirate crew search for the ultimate treasure, the One Piece, to become the King of the Pirates while facing challenges on the open seas.",
+      "image": "https://th.bing.com/th/id/OIP.PLXkdtbwF6uP7O83V-uliAHaFb?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 10,
+      "name": "Hunter x Hunter",
+      "type": "Action",
+      "description": "Gon Freecss, a young boy who dreams of becoming a Hunter like his father, embarks on a journey with friends to uncover his father's past and face numerous challenges.",
+      "image": "https://th.bing.com/th/id/OIP.kvcywi8r_LrRZezlMf4AygHaFj?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 11,
+      "name": "Konosuba: God's Blessing on This Wonderful World!",
+      "type": "Comedy",
+      "description": "After dying in a tragic accident, Kazuma Satou is reincarnated in a fantasy world where he teams up with a dysfunctional group of adventurers to face a series of hilarious challenges.",
+      "image": "https://th.bing.com/th/id/R.45347c5580e54c50d0454e4ff79d3448?rik=AUUUGkq9gqpY%2fA&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 12,
+      "name": "One Punch Man",
+      "type": "Comedy",
+      "description": "A parody of superhero tropes, Saitama, a man who can defeat anyone with one punch, is bored and frustrated with his overwhelming power while trying to find a worthy adversary.",
+      "image": "https://images8.alphacoders.com/950/thumb-1920-950031.jpg"
+    },
+    {
+      "id": 13,
+      "name": "KonoSuba",
+      "type": "Comedy",
+      "description": "A hilarious fantasy comedy about Kazuma Satou, a boy who is given the opportunity to live in a fantasy world, but is joined by an eccentric group of companions.",
+      "image": "https://th.bing.com/th/id/OIP.2Gv92Bt7OoAdIIL7nuJ8RQHaFP?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 14,
+      "name": "Gintama",
+      "type": "Comedy",
+      "description": "Set in an alternate Edo period where aliens have invaded, the series follows Gintoki Sakata, a former samurai, as he runs a ragtag business helping people with odd jobs.",
+      "image": "https://th.bing.com/th/id/OIP.cW9o_zAyuRihhNd4bUwF1wHaFR?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 15,
+      "name": "Ouran High School Host Club",
+      "type": "Comedy",
+      "description": "A girl named Haruhi Fujioka, who gets mistaken for a boy, is forced to join the elite Ouran Host Club, where a group of handsome boys entertain female students with their charm.",
+      "image": "https://th.bing.com/th/id/OIP.UGhkbiz6URcntue37gE8hwHaFI?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 16,
+      "name": "Lucky Star",
+      "type": "Comedy",
+      "description": "A slice-of-life comedy about the everyday adventures of Konata Izumi and her friends as they go through high school, with tons of references to Japanese pop culture.",
+      "image": "https://th.bing.com/th/id/OIP.63ltpYnsLvyq4oN7IDVEkwHaFP?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 17,
+      "name": "My Love Story!!",
+      "type": "Romance",
+      "description": "The heartwarming and funny romance of Takeo Goda, a tall, tough high schooler with a heart of gold, and his unlikely romance with the sweet, shy Rinko Yamato.",
+      "image": "https://th.bing.com/th/id/OIP.ssW91C48MB4NGn204FLt3QHaLH?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 18,
+      "name": "Toradora!",
+      "type": "Romance",
+      "description": "Ryuuji Takasu and Taiga Aisaka, two high school students with complicated personalities, become unlikely friends and help each other navigate the trials of school life and love.",
+      "image": "https://th.bing.com/th/id/OIP.zdn-AheemGKhoFeRm7aQOQHaFj?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 19,
+      "name": "Clannad",
+      "type": "Romance",
+      "description": "Tomoya Okazaki, a delinquent student, begins to form deep relationships with various girls at his school, navigating a complex world of love, loss, and personal growth.",
+      "image": "https://th.bing.com/th/id/OIP.pwuhmxHcQUjsv1RHcoyJpQHaJW?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 20,
+      "name": "Your Lie in April",
+      "type": "Romance",
+      "description": "A young piano prodigy, Kousei Arima, who loses his ability to hear the sound of the piano after his mother's death, finds new meaning in music and life after meeting a spirited violinist, Kaori Miyazono.",
+      "image": "https://th.bing.com/th/id/OIP.xfDqfIdBnmwIVmlhAbauvgHaFF?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 21,
+      "name": "Re:Zero - Starting Life in Another World",
+      "type": "Fantasy",
+      "description": "After being transported to a fantasy world, Subaru Natsuki discovers that he has the ability to return from death, but with every return, he faces increasingly difficult challenges and heartbreak.",
+      "image": "https://th.bing.com/th/id/OIP.a7B0yJ096C_ycKZI12_6uAHaLH?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 22,
+      "name": "No Game No Life",
+      "type": "Fantasy",
+      "description": "Siblings Sora and Shiro, undefeated gamers, are transported to a fantasy world where they use their strategic minds to challenge its inhabitants and conquer games with high stakes.",
+      "image": "https://th.bing.com/th/id/OIP.-y047INkaJJ1-U64ij2NmAHaLG?rs=1&pid=ImgDetMainno-game-no-life.jpg"
+    },
+    {
+      "id": 23,
+      "name": "The Rising of the Shield Hero",
+      "type": "Fantasy",
+      "description": "Naofumi Iwatani is summoned to a fantasy world as the Shield Hero, but after being betrayed, he must rise to become the protector of the realm with the power of his shield.",
+      "image": "https://th.bing.com/th/id/OIP.geuiROgZ5FCULE8-UwnEhgHaFj?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 24,
+      "name": "That Time I Got Reincarnated as a Slime",
+      "type": "Fantasy",
+      "description": "Satoru Mikami, after dying in his world, is reincarnated as a slime in a fantasy realm, gaining powerful abilities and aiming to create a utopia where all beings can live peacefully.",
+      "image": "https://th.bing.com/th/id/OIP.Tv7Sgyq_n1XZIca7rxCLhQHaEW?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 25,
+      "name": "The Seven Deadly Sins",
+      "type": "Fantasy",
+      "description": "A group of knights known as the Seven Deadly Sins embark on a journey to protect the kingdom of Liones from the corrupt Holy Knights and other threats.",
+      "image": "https://th.bing.com/th/id/OIP.Q7EWs0sz8nkxnPt8_OduoAHaDt?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 26,
+      "name": "Angel Beats!",
+      "type": "Fantasy",
+      "description": "Set in a purgatory-like world, a group of deceased students must come to terms with their past lives as they fight against a mysterious force and try to move on.",
+      "image": "https://th.bing.com/th/id/OIP.iPWEf2U80QnoLZbehMoUzAHaEu?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 27,
+      "name": "The Ancient Magus' Bride",
+      "type": "Fantasy",
+      "description": "Chise Hatori, a girl abandoned by her family, is bought by a non-human sorcerer, Elias Ainsworth, who makes her his apprentice and bride, leading her into a world of magic and strange creatures.",
+      "image": "https://th.bing.com/th/id/OIP.hFUqQFWjsvsyQEWLAgXJogHaHa?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 28,
+      "name": "Attack on Titan: The Final Season",
+      "type": "Action",
+      "description": "The epic conclusion of the battle between humanity and the Titans as secrets are revealed and the survivors confront their darkest challenges.",
+      "image": "https://th.bing.com/th/id/OIP.q0h_4GYaD7PknEufGhr0qAHaKc?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 29,
+      "name": "Demon Slayer",
+      "type": "Action",
+      "description": "Tanjiro Kamado, after his family is killed by demons, becomes a demon slayer and vows to avenge his family and cure his sister, Nezuko, who was turned into a demon.",
+      "image": "https://th.bing.com/th/id/R.23c279c2aa42a9572aa2a7946b30f765?rik=w8ii6EYnBOdouA&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 30,
+      "name": "Bleach",
+      "type": "Action",
+      "description": "Ichigo Kurosaki, a teenager with the ability to see ghosts, becomes a Soul Reaper and must protect the living world from spirits that threaten to harm humanity.",
+      "image": "https://th.bing.com/th/id/R.1105b5a0189bc5f56a595fe5c34714db?rik=f3GVMZ7HY%2f7Uug&riu=http%3a%2f%2fimages4.fanpop.com%2fimage%2fphotos%2f17300000%2fBleach-bleach-anime-17385481-1920-1200.jpg&ehk=PXZQ2aW4m2xFVBw3kS%2ff3vzU0sHH0fBWqteorLXInpY%3d&risl=&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 31,
+      "name": "Fairy Tail",
+      "type": "Action",
+      "description": "Lucy, a celestial wizard, joins the Fairy Tail guild and embarks on adventures with Natsu, Gray, and Erza as they fight powerful enemies and protect their guild.",
+      "image": "https://th.bing.com/th/id/OIP.2TMqHKv77Pb3WcirAZ3lVgHaEo?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 32,
+      "name": "Blue Exorcist",
+      "type": "Action",
+      "description": "Rin Okumura discovers he is the son of Satan and enrolls in an exorcism school to fight demons and prevent his fate from being sealed by his heritage.",
+      "image": "https://th.bing.com/th/id/OIP.plukYN4gX1XtYsQyLIaAOAHaD4?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 33,
+      "name": "Death Note",
+      "type": "Action",
+      "description": "A high school student named Light Yagami discovers a notebook that can kill anyone whose name is written in it and sets out to create a utopia by ridding the world of criminals.",
+      "image": "https://th.bing.com/th/id/OIP.2bMZJ0CRCvFKGi7DrfgFnwHaLH?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 34,
+      "name": "Soul Eater",
+      "type": "Action",
+      "description": "A group of students at the Death Weapon Meister Academy must fight evil spirits and prevent the world from falling into chaos while training to become Meisters and Weapons.",
+      "image": "https://th.bing.com/th/id/OIP.uL1-G4nS-Gk5666m_8zIdAHaF1?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 35,
+      "name": "Fruits Basket",
+      "type": "Romance",
+      "description": "Tohru Honda becomes involved with the Soma family, a group cursed to transform into animals of the Chinese zodiac, and navigates the complexities of their emotional and romantic lives.",
+      "image": "https://th.bing.com/th/id/R.5714fcdc84d47e3a3663db06b0bdd9f3?rik=ztMxOt%2bvQH4rEA&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 36,
+      "name": "Your Name",
+      "type": "Romance",
+      "description": "Two high school students, Mitsuha and Taki, mysteriously swap bodies and try to uncover the reasons behind their connection, leading to a profound and heartwarming romance.",
+      "image": "https://th.bing.com/th/id/OIP.27bMFKjtQAqnEFYC-MdYMAHaLH?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 37,
+      "name": "Kaguya-sama: Love is War",
+      "type": "Romance",
+      "description": "The Student Council President and Vice President, both brilliant and prideful, engage in a battle of wits as they try to get the other to confess their love first.",
+      "image": "https://th.bing.com/th/id/R.5564c23a4e09e323de9b4a80fed89f98?rik=h25dlEpuSyZvgA&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 38,
+      "name": "Kimi ni Todoke",
+      "type": "Romance",
+      "description": "Sawako Kuronuma, a shy and misunderstood girl, forms a deep connection with her popular classmate Kazehaya, leading to an innocent and sweet romance full of challenges and misunderstandings.",
+      "image": "https://th.bing.com/th/id/OIP.XATsd1rwXnwaxrvcHS7CFgHaKK?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 39,
+      "name": "The Promised Neverland",
+      "type": "Action",
+      "description": "Emma, Norman, and Ray, three young orphans, uncover the horrifying truth behind the orphanage they live in and must outwit their captors to escape and survive.",
+      "image": "https://th.bing.com/th/id/OIP.N6v1Pm5oGIHcVWQE3LsV4wHaLH?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 40,
+      "name": "Sword Art Online",
+      "type": "Action",
+      "description": "In the year 2022, thousands of players are trapped in a virtual reality MMORPG, and the protagonist Kirito must fight to escape the game while navigating dangerous situations.",
+      "image": "https://th.bing.com/th/id/OIP.yW4C1lkV6nvhdcxa1Di_qAHaFP?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 41,
+      "name": "Overlord",
+      "type": "Fantasy",
+      "description": "In the world of a popular VRMMORPG, a player finds himself stuck in the game as his character, an undead overlord, and must now rule the virtual world.",
+      "image": "https://th.bing.com/th/id/OIP.JZ0MbDW02zvjzQXW8u3KYgHaGr?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 42,
+      "name": "Lovely★Complex",
+      "type": "Romance",
+      "description": "Risa Koizumi, a tall girl, and Atsushi Ootani, a short boy, form an unlikely friendship while helping each other with their romantic interests, eventually leading to their own love story.",
+      "image": "https://th.bing.com/th/id/OIP.gPP5OFd_kCDEr06dTUAJEwHaJu?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 43,
+      "name": "Alderamin on the Sky",
+      "type": "Action",
+      "description": "Ikta Solork, a brilliant and lazy officer in a military academy, must rise to the challenge and lead his comrades in the war against a powerful enemy empire.",
+      "image": "https://th.bing.com/th/id/OIP.sgZdOuRgs7nD4RRNsnO5wQHaNK?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 44,
+      "name": "Assassination Classroom",
+      "type": "Action",
+      "description": "A group of students is tasked with assassinating their alien teacher, Koro-sensei, who is threatening to destroy Earth, all while learning valuable life lessons.",
+      "image": "https://th.bing.com/th/id/OIP.iTDRu4-GQugI9qRQw8GmcwHaFj?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 45,
+      "name": "Steins;Gate",
+      "type": "Sci-Fi",
+      "description": "A self-proclaimed mad scientist, Rintarou Okabe, accidentally discovers time travel and must navigate the consequences of altering the past and present.",
+      "image": "https://th.bing.com/th/id/OIP.tXdOM68np3h3jJKUd4JXqwHaFj?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 46,
+      "name": "Clannad",
+      "type": "Romance",
+      "description": "Tomoya Okazaki, a delinquent student, meets Nagisa Furukawa, a shy girl with health issues, and together they embark on a journey of love and personal growth.",
+      "image": "https://th.bing.com/th/id/OIP.fhV7NfPcH-VY4Xw46Bv06AHaHJ?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 47,
+      "name": "Black Clover",
+      "type": "Action",
+      "description": "Asta, a boy born without magic in a world where magic is everything, aims to become the Wizard King despite overwhelming odds.",
+      "image": "https://th.bing.com/th/id/OIP.5p2mdtczSSZSKov9BwiXWgHaFj?rs=1&pid=ImgDetMain"
+    },
+    {
+      "id": 48,
+      "name": "Erased",
+      "type": "Mystery",
+      "description": "Satoru Fujinuma, a struggling manga artist, discovers he has the ability to go back in time and must use his power to prevent a series of tragic events from happening.",
+      "image": "https://th.bing.com/th/id/R.60694e1a5913aed7382e361837ea3805?rik=l9kfpqlF%2b%2b8Ocw&riu=http%3a%2f%2fmedia.senscritique.com%2fmedia%2f000013356657%2fsource_big%2fErased.jpg&ehk=v2ule1Vtk06pCrFFh31lu0ow%2bH6P6MzJ8KIlnbkanOI%3d&risl=&pid=ImgRaw&r=0"
+    },
+    {
+      "id": 49,
+      "name": "Tokyo Ghoul",
+      "type": "Action",
+      "description": "Ken Kaneki, a college student, is turned into a half-ghoul after a deadly encounter and must navigate his new life while struggling with his humanity.",
+      "image": "https://th.bing.com/th/id/OIP.xosb_DFK-u44D4avAMliAAHaEK?rs=1&pid=ImgDetMain"
+    }
+  ]
+}
