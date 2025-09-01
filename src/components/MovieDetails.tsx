@@ -1,20 +1,24 @@
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function MovieDetails() {
   const location = useLocation();
   const navigate = useNavigate();
   const movie = location.state?.movie;
-  console.log(movie);
 
   if (!movie) {
-    return <p className="text-black">No movie details available.</p>;
-  } else {
     return (
-      <div className="text-white flex flex-col items-center p-6">
-        <h2 className="text-3xl font-bold">{movie.title}</h2>
+      <p className="text-white text-center mt-10">
+        No movie details available.
+      </p>
+    );
+  }
 
+  return (
+    <div className="container relative min-h-screen flex items-center justify-center px-6 py-12 bg-black bg-opacity-80 backdrop-blur-sm">
+      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 bg-[#1f1c1c] bg-opacity-90 rounded-lg shadow-2xl p-6">
+        {/* Poster Image */}
         <img
-          className="w-[400px] h-[500px] my-4 rounded-lg shadow-lg"
+          className="w-full h-auto rounded-lg shadow-md object-cover"
           src={
             movie.poster_path
               ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
@@ -23,22 +27,31 @@ function MovieDetails() {
           alt={movie.title}
         />
 
-        <p className="text-lg text-white max-w-2xl text-center">
-          {movie.overview || "No overview available."}
-        </p>
+        {/* Movie Info */}
+        <div className="flex flex-col justify-center text-white">
+          <h2 className="text-4xl font-bold mb-4">{movie.title}</h2>
+          <p className="text-sm text-gray-300 mb-4">
+            {movie.overview || "No overview available."}
+          </p>
+          <p className="text-yellow-400 mb-6">
+            Release Date: {movie.release_date}
+          </p>
 
-        <p className="text-yellow-400 mt-2">
-          Release Date: {movie.release_date}
-        </p>
-        <button
-          onClick={() => navigate("/")}
-          className="mb-4 px-4 py-2 bg-red-500 text-white rounded-md"
-        >
-          Back
-        </button>
+          <div className="flex space-x-4">
+            <button
+              onClick={() => navigate("/")}
+              className="px-6 py-2 bg-gray-700 hover:bg-gray-600 transition rounded-full"
+            >
+              Back
+            </button>
+            <button className="px-6 py-2 bg-red-600 hover:bg-red-700 transition rounded-full">
+              Watch Now
+            </button>
+          </div>
+        </div>
       </div>
-    );
-  }
+    </div>
+  );
 }
 
 export default MovieDetails;

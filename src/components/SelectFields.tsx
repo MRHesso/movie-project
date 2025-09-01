@@ -2,19 +2,30 @@ import { TextField, FormControl, MenuItem } from "@mui/material";
 import { useEffect, useState } from "react";
 import { Controller } from "react-hook-form";
 
-function SelectFields({ label, name, control, errors }) {
-  const [listCountries, setListCountries] = useState([]);
+type Props = {
+  label: string;
+  name: string;
+  control: any;
+  errors: Record<string, any>;
+};
 
-  const Countries = listCountries.map((item) => item.name.common).sort();
+function SelectFields({ label, name, control, errors }: Props) {
+  const [countries, setCountries] = useState<string[]>([]);
 
   useEffect(() => {
     fetch("https://restcountries.com/v3.1/all")
       .then((res) => res.json())
-      .then((data) => setListCountries(data));
+      .then((data) => {
+        const sorted = data
+          .map((item: any) => item.name?.common)
+          .filter(Boolean)
+          .sort();
+        setCountries(sorted);
+      });
   }, []);
 
   return (
-    <FormControl fullWidth sx={{ mb: "1rem", bgcolor: "white" }}>
+    <FormControl fullWidth sx={{ mb: 2 }}>
       <Controller
         name={name}
         control={control}
@@ -24,11 +35,29 @@ function SelectFields({ label, name, control, errors }) {
             select
             required
             label={label}
-            variant="filled"
-            error={!!errors[name]} // إظهار الخطأ
-            helperText={errors[name] ? errors[name].message : ""} // إظهار رسالة الخطأ
+            variant="outlined"
+            error={!!errors[name]}
+            helperText={errors[name]?.message || ""}
+            InputLabelProps={{
+              style: { color: "#fff" }, // لون اللابل أبيض
+            }}
+            sx={{
+              backgroundColor: "rgba(0,0,0,0.6)", // خلفية شفافة داكنة
+              borderRadius: "8px",
+              input: { color: "#fff" }, // النص أبيض
+              "& .MuiSelect-icon": { color: "#fff" }, // السهم أبيض
+              "& .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#ccc",
+              },
+              "&:hover .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#fff",
+              },
+              "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#fff",
+              },
+            }}
           >
-            {Countries.map((country) => (
+            {countries.map((country) => (
               <MenuItem key={country} value={country}>
                 {country}
               </MenuItem>

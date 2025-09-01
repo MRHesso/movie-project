@@ -1,9 +1,10 @@
 import React, { useContext } from "react";
 import { themeContext } from "./Favorite";
-import { AiFillHeart } from "react-icons/ai"; // استبدال AiFillLike بـ AiFillHeart
+import { AiFillHeart } from "react-icons/ai";
 import { Link, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import HeroSection from "./HeroSection";
 
 const API_KEY = "71b832d669ffad6485e3540ab8a2de23";
 const baseUrl = "https://api.themoviedb.org/3/";
@@ -41,8 +42,15 @@ function Api({ searchTerm, genreId }) {
   if (error) return <p className="text-red-500">Error fetching data...</p>;
 
   const handleLikeClick = (movie) => {
-    console.log(movie);
-    const isFavorite = favorites.some((fav) => fav.title === movie.title);
+    // تحقق من تسجيل الدخول
+    const userName = localStorage.getItem("userName");
+    if (!userName) {
+      alert("يجب تسجيل الدخول لإضافة الفيلم إلى المفضلة");
+      navigate("/signin");
+      return;
+    }
+
+    const isFavorite = favorites.some((fav) => fav.id === movie.id);
 
     if (isFavorite) {
       removeFromFavorites(movie.id); // إذا كان في المفضلة، قم بحذفه
@@ -59,6 +67,7 @@ function Api({ searchTerm, genreId }) {
 
   return (
     <div className="relative text-white">
+      <HeroSection />
       <div className="md:grid grid-cols-4 text-white text-center gap-1">
         {data?.map((movie) => {
           const isFavorite = favorites.some((fav) => fav.id === movie.id);

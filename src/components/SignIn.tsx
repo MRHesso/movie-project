@@ -1,136 +1,126 @@
-import { useForm, Controller } from "react-hook-form";
-
-import {
-  Avatar,
-  Box,
-  Button,
-  Container,
-  InputAdornment,
-  Typography,
-} from "@mui/material";
-import HowToRegIcon from "@mui/icons-material/HowToReg";
-import Textfield from "./Textfield";
-import SelectFields from "./SelectFields";
-import CheckBox from "./CheckBox";
+import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import Textfield from "./Textfield";
+
+import bcSignIn from "../assets/images/bcSignIn.jpg";
+import logo from "../assets/images/logo.png";
 
 const schema = yup.object({
-  fullName: yup.string().required("you should write full name "),
-  email: yup.string().required("you should write email "),
-  mobilePhone: yup.string().required("you should write mobile phone "),
-  country: yup.string().required("you should write mobile country "),
-  password: yup.string().required("you should write mobile password "),
+  fullName: yup.string().required("Full name is required"),
+  email: yup.string().email("Invalid email").required("Email is required"),
+  password: yup.string().required("Password is required"),
   confirmPassword: yup
     .string()
-    .required("you should write mobile confirmPassword"),
+    .oneOf([yup.ref("password")], "Passwords must match")
+    .required("Confirm password is required"),
 });
 
-function RegistrationForm() {
+function SignIn() {
   const {
     handleSubmit,
     formState: { errors },
     control,
+    reset,
   } = useForm({
     defaultValues: {
       fullName: "",
       email: "",
-      country: "",
-      mobile: "",
       password: "",
       confirmPassword: "",
-      privacy: false,
     },
     resolver: yupResolver(schema),
   });
-  console.log(errors);
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = async (data) => {
+    try {
+      const response = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        // تجنب undefined باستخدام fallback
+        const userFullName = result.fullName || data.fullName;
+        localStorage.setItem("userName", userFullName);
+
+        alert("Registration successful ✅");
+        reset();
+
+        window.location.href = "/";
+      } else {
+        alert(result.message || "Registration failed");
+        reset();
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Server connection error");
+    }
   };
-  return (
-    <Container>
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          mt: "4rem",
-          alignItems: "center",
-        }}
-      >
-        <Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>
-          <HowToRegIcon />
-        </Avatar>
-        <Typography className="text-white" component={"h1"}>
-          Sign up{" "}
-        </Typography>
 
-        <Box
-          component={"form"}
-          onSubmit={handleSubmit(onSubmit)}
-          sx={{ width: "100%", mt: "2rem" }}
-        >
+  return (
+    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <img
+          src={bcSignIn}
+          alt="Cinematic background"
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-black/46"></div>
+      </div>
+
+      <div className="relative z-10 max-w-md w-full p-8 bg-gray-900 rounded-lg bg-opacity-90 backdrop-blur-sm">
+        <div className="flex justify-center mb-6">
+          <img src={logo} alt="Cinestream Logo" className="h-12" />
+        </div>
+
+        <h2 className="text-2xl font-semibold mb-6 text-white">Sign up</h2>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <Textfield
             errors={errors}
             control={control}
-            label="FULL NAME"
+            label="Full Name"
             name="fullName"
+            className="bg-gray-800 text-white border-gray-700 focus:ring-red-500"
           />
           <Textfield
             errors={errors}
             control={control}
-            label="EMAIL"
+            label="Email"
             name="email"
+            className="bg-gray-800 text-white border-gray-700 focus:ring-red-500"
           />
           <Textfield
             errors={errors}
-            label="MOBILE PHONE"
-            name="mobilePhone"
-            control={control}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">+963</InputAdornment>
-              ),
-            }}
-          />
-          {/* <SelectFields
-            errors={errors}
-            label="COUNTRY"
-            name="country"
-            control={control}
-          /> */}
-          <Textfield
-            errors={errors}
-            label="PASSWORD"
+            label="Password"
             name="password"
             type="password"
             control={control}
+            className="bg-gray-800 text-white border-gray-700 focus:ring-red-500"
           />
           <Textfield
             errors={errors}
-            label="CONFIRM PASSWORD"
+            label="Confirm Password"
             name="confirmPassword"
             type="password"
             control={control}
+            className="bg-gray-800 text-white border-gray-700 focus:ring-red-500"
           />
-          <CheckBox errors={errors} control={control} name="privacy" />
 
-          <Button
+          <button
             type="submit"
-            fullWidth
-            varient="contained"
-            sx={{
-              mt: 3,
-              mb: 2,
-              bgcolor: "red",
-              borderRadius: "20px",
-            }}
+            className="w-full bg-red-600 hover:bg-red-700 transition-colors text-white py-3 rounded font-semibold shadow-lg"
           >
             Sign Up
-          </Button>
-        </Box>
-      </Box>
-    </Container>
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
-export default RegistrationForm;
+
+export default SignIn;
