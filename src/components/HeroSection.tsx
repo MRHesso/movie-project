@@ -1,4 +1,3 @@
-import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import Slider from "react-slick";
@@ -8,14 +7,21 @@ import "slick-carousel/slick/slick-theme.css";
 const API_KEY = "71b832d669ffad6485e3540ab8a2de23";
 const baseUrl = "https://api.themoviedb.org/3/";
 
-const fetchMovies = async () => {
+type HeroMovie = {
+  id: number;
+  title: string;
+  backdrop_path: string | null;
+  overview: string | null;
+};
+
+const fetchMovies = async (): Promise<HeroMovie[]> => {
   try {
     const { data } = await axios.get(`${baseUrl}discover/movie`, {
       params: {
         api_key: API_KEY,
       },
     });
-    return data.results;
+    return data.results ?? [];
   } catch (error) {
     console.error("Error fetching movies:", error);
     return [];
@@ -24,10 +30,10 @@ const fetchMovies = async () => {
 
 function HeroSection() {
   const {
-    data: movies,
+    data: movies = [],
     isLoading,
     error,
-  } = useQuery({
+  } = useQuery<HeroMovie[]>({
     queryKey: ["hero-movies"],
     queryFn: fetchMovies,
   });
@@ -49,7 +55,7 @@ function HeroSection() {
   return (
     <div className="hero-section relative text-white mb-8">
       <Slider {...settings}>
-        {movies.slice(0, 100).map((movie) => (
+        {movies.slice(0, 100).map((movie: HeroMovie) => (
           <div key={movie.id} className="relative h-[400px] md:h-[600px]">
             <img
               src={
@@ -72,9 +78,7 @@ function HeroSection() {
         ))}
       </Slider>
 
-      {/* CSS مدمج لتعديل مكان وحجم ولون الأسهم */}
       <style>{`
-        /* اجعل الأسهم داخل السلايدر تماماً */
         .slick-prev, .slick-next {
           position: absolute;
           top: 50%;
@@ -100,7 +104,6 @@ function HeroSection() {
           font-size: 20px;
           opacity: 1 !important;
         }
-        /* اجعل الدوتس تحت السلايدر */
         .slick-dots {
           bottom: 10px;
         }
