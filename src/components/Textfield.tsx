@@ -1,29 +1,52 @@
-import { FormControl, TextField } from "@mui/material";
-import { Controller } from "react-hook-form";
+import { FormControl, TextField, TextFieldProps } from "@mui/material";
+import {
+  Controller,
+  Control,
+  FieldValues,
+  Path,
+  FieldErrors,
+} from "react-hook-form";
 
-function Textfield({ name, control, errors, label, ...props }) {
+type TextfieldProps<T extends FieldValues> = Omit<
+  TextFieldProps,
+  "name" | "error" | "helperText"
+> & {
+  name: Path<T>;
+  control: Control<T>;
+  errors: FieldErrors<T>;
+  label: string;
+};
+
+function Textfield<T extends FieldValues>({
+  name,
+  control,
+  errors,
+  label,
+  ...props
+}: TextfieldProps<T>) {
+  const fieldErrorMessage = errors[name]?.message;
+
   return (
     <FormControl fullWidth sx={{ mb: "1rem", bgcolor: "white" }}>
       <Controller
         name={name}
         control={control}
         render={({ field, fieldState: { error } }) => {
-          console.log(errors.name?.message);
+          const message =
+            error?.message ??
+            (typeof fieldErrorMessage === "string" ? fieldErrorMessage : "");
+
           return (
             <>
               <TextField
                 {...field}
-                // required
                 label={label}
-                // variant="filled"
-                error={!!errors} // إظهار خطأ إذا كانت هناك أخطاء
-                helperText={errors ? errors.name?.message : ""} // إظهار رسالة الخطأ
+                error={Boolean(error || fieldErrorMessage)}
+                helperText={message}
                 {...props}
               />
-              {error && (
-                <span style={{ color: "red", fontSize: "12px" }}>
-                  {error.message}
-                </span>
+              {message && (
+                <span style={{ color: "red", fontSize: "12px" }}>{message}</span>
               )}
             </>
           );
