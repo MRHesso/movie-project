@@ -1,27 +1,48 @@
 import { Checkbox, FormControlLabel, Typography } from "@mui/material";
-import { Controller } from "react-hook-form";
+import {
+  Controller,
+  Control,
+  FieldValues,
+  Path,
+  FieldErrors,
+} from "react-hook-form";
 
-function CheckBox({ name, control, errors }) {
+type CheckBoxProps<T extends FieldValues> = {
+  name: Path<T>;
+  control: Control<T>;
+  errors: FieldErrors<T>;
+};
+
+function CheckBox<T extends FieldValues>({
+  name,
+  control,
+  errors,
+}: CheckBoxProps<T>) {
+  const errorMessage = errors[name]?.message;
+
   return (
     <>
       <Controller
         name={name}
         control={control}
-        render={({ field }) => {
-          return (
-            <>
-              <FormControlLabel
-                control={<Checkbox {...field} defaultChecked />}
-                label="I Agree to Terms and Privacy Policy"
-              />
-              {errors[name] && (
-                <Typography color="error" variant="body2">
-                  {errors[name].message}
-                </Typography>
-              )}
-            </>
-          );
-        }}
+        render={({ field }) => (
+          <>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  {...field}
+                  checked={Boolean(field.value)}
+                />
+              }
+              label="I Agree to Terms and Privacy Policy"
+            />
+            {typeof errorMessage === "string" && errorMessage && (
+              <Typography color="error" variant="body2">
+                {errorMessage}
+              </Typography>
+            )}
+          </>
+        )}
       />
     </>
   );
