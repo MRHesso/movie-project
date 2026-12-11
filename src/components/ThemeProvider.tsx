@@ -1,19 +1,26 @@
-import { createContext } from "react";
+import { useState, ReactNode } from "react";
+import { themeContext, FavoriteMovie } from "./Favorite";
 
-export type FavoriteMovie = {
-  id: number;
-  poster: string;
-  title: string;
+type ThemeProviderProps = {
+  children: ReactNode;
 };
 
-export type ThemeContextType = {
-  favorites: FavoriteMovie[];
-  addToFavorites: (movie: FavoriteMovie) => void;
-  removeFromFavorites: (movieId: number) => void;
+const ThemeProvider = ({ children }: ThemeProviderProps) => {
+  const [favorites, setFavorites] = useState<FavoriteMovie[]>([]);
+
+  const addToFavorites = (movie: FavoriteMovie) => {
+    setFavorites((prev) => [...prev, movie]);
+  };
+
+  const removeFromFavorites = (movieId: number) => {
+    setFavorites((prev) => prev.filter((fav) => fav.id !== movieId));
+  };
+
+  const setValue = { favorites, addToFavorites, removeFromFavorites };
+
+  return (
+    <themeContext.Provider value={setValue}>{children}</themeContext.Provider>
+  );
 };
 
-export const themeContext = createContext<ThemeContextType>({
-  favorites: [],
-  addToFavorites: () => {},
-  removeFromFavorites: () => {},
-});
+export default ThemeProvider;
