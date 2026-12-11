@@ -1,5 +1,4 @@
-// src/context/AuthContext.tsx
-import React, { createContext, useState, ReactNode, useContext } from "react";
+import { createContext, useState, ReactNode, useContext } from "react";
 
 interface AuthContextType {
   isLoggedIn: boolean;
