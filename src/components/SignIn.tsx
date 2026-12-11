@@ -1,10 +1,17 @@
-import { useForm } from "react-hook-form";
+import { useForm, SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import Textfield from "./Textfield";
 
 import bcSignIn from "../assets/images/bcSignIn.jpg";
 import logo from "../assets/images/logo.png";
+
+type SignInFormValues = {
+  fullName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
 
 const schema = yup.object({
   fullName: yup.string().required("Full name is required"),
@@ -22,7 +29,7 @@ function SignIn() {
     formState: { errors },
     control,
     reset,
-  } = useForm({
+  } = useForm<SignInFormValues>({
     defaultValues: {
       fullName: "",
       email: "",
@@ -32,7 +39,7 @@ function SignIn() {
     resolver: yupResolver(schema),
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit: SubmitHandler<SignInFormValues> = async (data) => {
     try {
       const response = await fetch("http://localhost:5000/register", {
         method: "POST",
@@ -43,7 +50,6 @@ function SignIn() {
       const result = await response.json();
 
       if (response.ok) {
-        // تجنب undefined باستخدام fallback
         const userFullName = result.fullName || data.fullName;
         localStorage.setItem("userName", userFullName);
 
