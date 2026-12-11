@@ -1,5 +1,5 @@
-import React, { useContext } from "react";
-import { themeContext } from "./Favorite";
+import { useContext } from "react";
+import { themeContext, FavoriteMovie } from "./Favorite";
 import { AiFillHeart } from "react-icons/ai";
 import { Link, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -9,7 +9,21 @@ import HeroSection from "./HeroSection";
 const API_KEY = "71b832d669ffad6485e3540ab8a2de23";
 const baseUrl = "https://api.themoviedb.org/3/";
 
-const fetchMovies = async (searchTerm, genreId) => {
+type MovieItem = {
+  id: number;
+  title: string;
+  poster_path: string | null;
+};
+
+type ApiProps = {
+  searchTerm?: string;
+  genreId?: number | null;
+};
+
+const fetchMovies = async (
+  searchTerm?: string,
+  genreId?: number | null
+): Promise<MovieItem[]> => {
   let endpoint = "discover/movie";
   if (searchTerm) endpoint = "search/movie";
 
@@ -21,19 +35,19 @@ const fetchMovies = async (searchTerm, genreId) => {
         ...(genreId && { with_genres: genreId }),
       },
     });
-    return data.results;
+    return data.results ?? [];
   } catch (error) {
     console.error("Error fetching movies:", error);
     return [];
   }
 };
 
-function Api({ searchTerm, genreId }) {
+function Api({ searchTerm, genreId }: ApiProps) {
   const { favorites, addToFavorites, removeFromFavorites } =
     useContext(themeContext);
   const navigate = useNavigate();
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error } = useQuery<MovieItem[]>({
     queryKey: ["movie", searchTerm, genreId],
     queryFn: () => fetchMovies(searchTerm, genreId),
   });
@@ -41,8 +55,7 @@ function Api({ searchTerm, genreId }) {
   if (isLoading) return <p className="text-white">Loading...</p>;
   if (error) return <p className="text-red-500">Error fetching data...</p>;
 
-  const handleLikeClick = (movie) => {
-    // تحقق من تسجيل الدخول
+  const handleLikeClick = (movie: MovieItem) => {
     const userName = localStorage.getItem("userName");
     if (!userName) {
       alert("يجب تسجيل الدخول لإضافة الفيلم إلى المفضلة");
@@ -50,10 +63,10 @@ function Api({ searchTerm, genreId }) {
       return;
     }
 
-    const isFavorite = favorites.some((fav) => fav.id === movie.id);
+    const isFavorite = favorites.some((fav: FavoriteMovie) => fav.id === movie.id);
 
     if (isFavorite) {
-      removeFromFavorites(movie.id); // إذا كان في المفضلة، قم بحذفه
+      removeFromFavorites(movie.id);
     } else {
       addToFavorites({
         id: movie.id,
