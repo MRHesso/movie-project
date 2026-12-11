@@ -11,12 +11,11 @@ import ThemeProvider from "./components/ThemeProvider";
 const queryClient = new QueryClient();
 
 function App() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [genreId, setGenreId] = useState(null);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [genreId, setGenreId] = useState<number | null>(null);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* لف كل شيء داخل ThemeProvider */}
       <ThemeProvider>
         <Navbar setSearchTerm={setSearchTerm} setGenreId={setGenreId} />
 
